@@ -1,0 +1,7 @@
+Task 4: FOL WarehouseZ3Agent trace
+t=0 pos=(1, 1) percepts={'Creaking': False, 'Rumbling': False} reward=0 total=0
+t=1 move=(1, 2) percepts={'Creaking': False, 'Rumbling': True} reward=-1 total=-1
+t=2 move=(1, 3) percepts={'Creaking': False, 'Rumbling': False} reward=-100 total=-101
+steps=2
+total_reward=-101
+Task 4 comparison: fol_steps=2, prop_steps=2, fol_reward=-101, prop_reward=-101, match=True

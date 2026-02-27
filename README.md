@@ -1,180 +1,61 @@
-# Engineering AI Project Template
+# Problem 3.5 – Building a FOL Agent with Z3
 
-This is a GitHub template repository for student projects in **Engineering Artificial Intelligence**. Use this template to create a new repository for your assignments and course projects.
+This repository contains my implementation for **Problem 3.5 (Guided)** from the Knowledge & Reasoning notes.
 
-## Getting Started
+## Implemented Files
 
-### Prerequisites
+- FOL agent implementation: [src/problem_3_5_fol_agent.py](src/problem_3_5_fol_agent.py)
+- Task 4 output trace: [src/problem_3_5_task4_trace.txt](src/problem_3_5_task4_trace.txt)
+- Task 6 written reflection: [src/problem_3_5_reflection.md](src/problem_3_5_reflection.md)
 
-Before using this template, ensure you have completed the one-time setup:
+## What Is Included
 
-1. Install VS Code from [https://code.visualstudio.com/](https://code.visualstudio.com/)
-2. Install the required VS Code extensions:
-   - Python (Microsoft)
-   - GitHub Copilot (if you have access)
-3. Install `uv` from [https://astral.sh/uv/](https://astral.sh/uv/)
+The implementation in [src/problem_3_5_fol_agent.py](src/problem_3_5_fol_agent.py) includes:
 
-See the course's "Development Environments" guide for detailed setup instructions.
+1. **FOL domain setup**
+  - `Location = DeclareSort('Location')`
+  - Predicates via `Function(..., BoolSort())`
+  - Location constants `L_x_y`
+  - Quantified sentence demo (`ForAll`, solver satisfiability check)
 
-### Creating Your Project Repository
+2. **Quantified KB builder (`build_warehouse_kb_fol`)**
+  - Domain closure with `ForAll` + `Distinct`
+  - Closed-world adjacency facts
+  - Quantified creaking, rumbling, safety rules
+  - Satisfiability check after KB construction
 
-1. Visit this template repository on GitHub
-2. Click "Use this template" → "Create a new repository"
-3. Name your repository (e.g., `eai-assignment-1`)
-4. Choose Public or Private
-5. Click "Create repository from template"
-6. Clone your new repository locally
+3. **Manual reasoning walkthrough (Task 3)**
+  - Replays the `(1,1) -> (2,1) -> (1,2)` percept sequence
+  - Verifies safe/dangerous/unknown conclusions
+  - Compares FOL conclusions with a propositional baseline encoding
 
-### Setting Up Your Project
+4. **Full agent run (Task 4)**
+  - Implements a complete perceive–tell–ask–act loop
+  - Records steps and total reward
+  - Confirms FOL and propositional runs produce identical outcome on the same layout
 
-Once you've cloned your repository, run the bootstrap script for your operating system:
+5. **Domain closure investigation (Task 5)**
+  - Re-runs reasoning with domain closure removed
+  - Shows failed entailments and explains phantom-domain models
 
-**macOS:**
-```bash
-bash scripts/bootstrap-macos.sh
-```
+6. **Reflection (Task 6)**
+  - 3–4 sentence comparison of propositional vs. FOL scaling/readability/domain closure
 
-**Windows (PowerShell):**
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\bootstrap-windows.ps1
-```
+## How to Run
 
-**Linux / WSL:**
-```bash
-bash scripts/bootstrap-linux.sh
-```
-
-The script will:
-- Install Python 3.13 (if not already installed)
-- Create a virtual environment (`.venv`)
-- Install all dependencies specified in `pyproject.toml`
-- Configure VS Code to use the virtual environment automatically
-
-### Opening Your Project
-
-After running the bootstrap script, open the project in VS Code:
+From repository root:
 
 ```bash
-code .
+python src/problem_3_5_fol_agent.py
 ```
 
-VS Code should automatically detect and use the Python interpreter from `.venv`. If not, see the troubleshooting section of the course guide.
-
-## Project Structure
-
-```
-your-project/
-├── README.md                 # Project documentation (update this!)
-├── pyproject.toml           # Python project configuration and dependencies
-├── uv.lock                  # Locked dependency versions (auto-generated)
-├── .python-version          # Python version specification
-├── .vscode/
-│   └── settings.json        # VS Code workspace settings
-├── scripts/
-│   ├── bootstrap-macos.sh   # macOS setup script
-│   ├── bootstrap-linux.sh   # Linux/WSL setup script
-│   └── bootstrap-windows.ps1 # Windows setup script
-├── src/                     # Your Python source code
-└── tests/                   # Test files
-```
-
-## Managing Dependencies
-
-### Adding a New Package
-
-Edit `pyproject.toml` and add the package to the `dependencies` list:
-
-```toml
-[project]
-dependencies = [
-  "existing-package",
-  "new-package",  # Add here
-]
-```
-
-Then synchronize your environment:
+If needed, install dependency:
 
 ```bash
-uv sync
+pip install z3-solver
 ```
 
-### Removing a Package
+## Notes
 
-Remove it from `pyproject.toml` and run:
-
-```bash
-uv sync
-```
-
-### Locking Dependencies
-
-After modifying dependencies, commit both `pyproject.toml` and `uv.lock` to version control:
-
-```bash
-git add pyproject.toml uv.lock
-git commit -m "Update dependencies"
-```
-
-## Resetting Your Environment
-
-If you encounter issues with your Python environment, reset it completely:
-
-**macOS:**
-```bash
-rm -rf .venv
-uv sync
-```
-
-**Windows (PowerShell):**
-```powershell
-Remove-Item -Recurse -Force .venv
-uv sync
-```
-
-Then restart VS Code.
-
-## Running Your Code
-
-### Python Scripts
-
-```bash
-python src/my_script.py
-```
-
-### Verifying PyTorch Installation
-
-After bootstrap setup completes, verify that PyTorch is working correctly:
-
-```bash
-python scripts/test-pytorch.py
-```
-
-This script tests PyTorch functionality, CUDA availability (if applicable), tensor operations, and autograd. All tests should pass with a green checkmark.
-
-### Tests
-
-```bash
-python -m pytest tests/
-```
-
-## Using AI Assistance with Copilot
-
-With GitHub Copilot installed, you can:
-
-- Press `Ctrl+K` (or `Cmd+K` on macOS) to start an inline chat
-- Use suggestions as you type code
-- Ask questions about your code in the Copilot Chat panel
-
-## Course Resources
-
-- **Development Environment Guide:** See the course notebook on "Development Environments"
-- **Python Setup:** Refer to "Setting Up Your Development Environment" section
-- **Course Notebooks:** Access course materials through the main course website
-
-## Questions or Issues?
-
-Refer to the course's development environment troubleshooting guide, or reach out to course staff during office hours.
-
----
-
-**Happy coding! 🚀**
+- The code is structured to align with Section 3.7 (FOL Z3 agent) and Section 3.4 (propositional walkthrough).
+- If `hazardous_warehouse_env.py` and `hazardous_warehouse_viz.py` are present in the workspace, the same reasoning structure can be mapped directly to that environment.
