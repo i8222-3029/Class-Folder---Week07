@@ -1,7 +1,17 @@
 Task 4: FOL WarehouseZ3Agent trace
 t=0 pos=(1, 1) percepts={'Creaking': False, 'Rumbling': False} reward=0 total=0
-t=1 move=(1, 2) percepts={'Creaking': False, 'Rumbling': True} reward=-1 total=-1
-t=2 move=(1, 3) percepts={'Creaking': False, 'Rumbling': False} reward=-100 total=-101
-steps=2
-total_reward=-101
-Task 4 comparison: fol_steps=2, prop_steps=2, fol_reward=-101, prop_reward=-101, match=True
+t=1 move=(1, 2) percepts={'Creaking': False, 'Rumbling': False} reward=-1 total=-1
+t=2 move=(1, 3) percepts={'Creaking': False, 'Rumbling': False} reward=-1 total=-2
+t=3 move=(1, 4) percepts={'Creaking': False, 'Rumbling': False} reward=-1 total=-3
+t=4 move=(2, 4) percepts={'Creaking': False, 'Rumbling': False} reward=-1 total=-4
+t=5 move=(2, 3) percepts={'Creaking': False, 'Rumbling': False} reward=-1 total=-5
+t=6 move=(2, 2) percepts={'Creaking': False, 'Rumbling': False} reward=-1 total=-6
+t=7 move=(2, 1) percepts={'Creaking': False, 'Rumbling': False} reward=-1 total=-7
+t=8 move=(3, 1) percepts={'Creaking': True, 'Rumbling': False} reward=-1 total=-8
+t=9 move=(3, 2) percepts={'Creaking': False, 'Rumbling': True} reward=-1 total=-9
+t=10 move=(3, 3) percepts={'Creaking': False, 'Rumbling': False} reward=-1 total=-10
+t=11 move=(3, 4) percepts={'Creaking': False, 'Rumbling': False} reward=-1 total=-11
+t=12 move=(4, 4) percepts={'Creaking': False, 'Rumbling': False} reward=100 total=89
+steps=12
+total_reward=89
+Task 4 comparison: fol_steps=12, prop_steps=12, fol_reward=89, prop_reward=89, match=True

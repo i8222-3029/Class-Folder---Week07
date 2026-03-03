@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run problem_3_5_fol_agent.py",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/problem_3_5_fol_agent.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe"
+    }
+  ]
+}
